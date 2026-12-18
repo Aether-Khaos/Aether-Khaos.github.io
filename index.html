@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rosales | Ingeniero en Sistemas &amp; Desarrollador Full Stack</title>
+  <meta name="description" content="Portafolio de Alex Rosales — Ingeniero en Sistemas y Desarrollador Full Stack. TypeScript, C#, Python, .NET, Angular, React, Tailwind, Node.js, Django, PostgreSQL, SQL Server, Google Cloud, Docker y Linux." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: { surface: '#121215' },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-zinc-950 text-zinc-50 font-sans antialiased overflow-x-hidden selection:bg-emerald-500/25 selection:text-emerald-300">
+
+  <!-- NAV -->
+  <header class="no-print fixed top-0 inset-x-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800/80">
+    <nav class="w-full px-5 sm:px-8 lg:px-14 xl:px-20 h-16 flex items-center justify-between" aria-label="Navegación principal">
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-emerald-500/50 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="#10b981" stroke-width="1.8" stroke-opacity="0.9" />
+            <path d="M8.5 19L12.5 9H14.5L18.5 19" stroke="#fafafa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10.2 15.8H16.8" stroke="#fafafa" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="20.5" cy="8.5" r="1.7" fill="#10b981" />
+          </svg>
+        </div>
+        <span class="font-semibold text-sm sm:text-base tracking-tight text-zinc-50">Alex Rosales</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <a href="#inicio" data-i18n="nav_home" class="hover:text-zinc-50 transition-colors">Inicio</a>
+        <a href="#proyectos" data-i18n="nav_projects" class="hover:text-zinc-50 transition-colors">Proyectos</a>
+        <a href="#stack" data-i18n="nav_stack" class="hover:text-zinc-50 transition-colors">Stack</a>
+        <a href="#perfil" data-i18n="nav_profile" class="hover:text-zinc-50 transition-colors">Perfil</a>
+        <a href="#contacto" data-i18n="nav_contact" class="hover:text-emerald-400 transition-colors">Contacto</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5" role="group" aria-label="Cambiar idioma">
+          <button id="btn-es" type="button" class="px-2.5 py-1 rounded-md font-mono text-xs font-medium transition-all bg-emerald-500 text-zinc-950">ES</button>
+          <button id="btn-en" type="button" class="px-2.5 py-1 rounded-md font-mono text-xs font-medium transition-all text-zinc-400 hover:text-zinc-100">EN</button>
+        </div>
+        <button id="menu-toggle" type="button" class="md:hidden p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors" aria-label="Menú" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/80 px-5 py-4">
+      <div class="flex flex-col gap-2 text-sm">
+        <a href="#inicio" data-i18n="nav_home" class="mobile-link px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white transition-colors">Inicio</a>
+        <a href="#proyectos" data-i18n="nav_projects" class="mobile-link px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white transition-colors">Proyectos</a>
+        <a href="#stack" data-i18n="nav_stack" class="mobile-link px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white transition-colors">Stack</a>
+        <a href="#perfil" data-i18n="nav_profile" class="mobile-link px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white transition-colors">Perfil</a>
+        <a href="#contacto" data-i18n="nav_contact" class="mobile-link px-3 py-2.5 rounded-lg text-emerald-400 bg-emerald-500/10 font-medium transition-colors">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full">
+
+    <!-- 1. HERO -->
+    <section id="inicio" class="no-print relative min-h-screen w-full flex items-center bg-grid-pattern border-b border-zinc-800/80 pt-24 pb-16 px-5 sm:px-8 lg:px-14 xl:px-20 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+      <div class="pointer-events-none absolute bottom-0 left-[-8%] w-[380px] h-[380px] rounded-full bg-emerald-400/5 blur-[100px]"></div>
+
+      <div class="relative w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 mb-7">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span data-i18n="hero_badge" class="font-mono text-xs text-zinc-300 tracking-wide">Disponible para proyectos y posiciones técnicas</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-zinc-50 leading-[1.05] mb-5">Alex Rosales</h1>
+
+          <p data-i18n="hero_role" class="text-lg sm:text-2xl font-medium text-emerald-400 mb-5">Ingeniero en Sistemas · Desarrollador Full Stack</p>
+
+          <p data-i18n="hero_desc" class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-9">
+            Desarrollo aplicaciones web, software a medida y sistemas completos para empresas, desde el levantamiento de requerimientos hasta la implementacion y despligue en produccion.
+          </p>
+
+          <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-3.5">
+            <a href="#proyectos" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/15">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" /></svg>
+              <span data-i18n="hero_cta_projects">Ver proyectos</span>
+            </a>
+            <a href="#contacto" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-100 font-medium text-sm hover:border-emerald-500/50 hover:bg-zinc-900/70 transition-colors">
+              <span data-i18n="hero_cta_contact">Contacto</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div class="col-span-2 bg-surface/90 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-6">
+            <span class="font-mono text-xs text-zinc-500" data-i18n="hero_card_stack_label">Stack</span>
+            <p class="font-semibold text-lg text-zinc-50 mt-2" data-i18n="hero_card_stack_val">Full Stack</p>
+            <p class="text-xs text-zinc-400 mt-1 font-mono" data-i18n="hero_card_stack_sub">TypeScript · C# · Python · Tailwind</p>
+          </div>
+          <div class="bg-surface/90 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-5 flex flex-col justify-between">
+            <span class="font-mono text-xs text-zinc-500" data-i18n="hero_card_focus_label">Enfoque</span>
+            <p class="font-semibold text-base text-zinc-50 mt-3" data-i18n="hero_card_focus_val">Web &amp; Sistemas</p>
+            <p class="text-xs text-emerald-400 mt-1 font-mono" data-i18n="hero_card_focus_sub">Linux · Docker · Cloud</p>
+          </div>
+          <div class="bg-surface/90 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-5 flex flex-col justify-between">
+            <span class="font-mono text-xs text-zinc-500" data-i18n="hero_card_contact_label">Contacto</span>
+            <a href="mailto:rosalesalex587@gmail.com" class="font-semibold text-base text-zinc-50 mt-3 hover:text-emerald-400 transition-colors break-all">rosalesalex587@gmail.com</a>
+            <a href="https://wa.me/59174806186" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 mt-1 font-mono hover:underline">+591 74806186</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="no-print w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-14 xl:px-20 border-b border-zinc-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs text-emerald-400 uppercase tracking-widest mb-2" data-i18n="projects_kicker">01 / Proyectos</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50" data-i18n="projects_title">Proyectos</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md" data-i18n="projects_subtitle">
+          Detalles de algunos proyectos que he desarrollado, incluyendo tecnologías utilizadas y descripción de cada uno.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Proyecto 1 -->
+        <a href="./proyectos/gestor-inventario/index.html" class="group bg-surface border border-zinc-800/80 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-emerald-400">01</span>
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-zinc-50" data-i18n="project_1_title">Gestor de Inventario</h3>
+            <p class="text-sm text-zinc-400 mt-2" data-i18n="project_1_desc">Aplicación web para control de stock en PyMEs.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">Django</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">Tailwind</span>
+          </div>
+        </a>
+
+        <!-- Proyecto 2 -->
+        <a href="./proyectos/api-tareas/index.html" class="group bg-surface border border-zinc-800/80 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-emerald-400">02</span>
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-zinc-50" data-i18n="project_2_title">API de Tareas</h3>
+            <p class="text-sm text-zinc-400 mt-2" data-i18n="project_2_desc">API REST con autenticación y despliegue en Docker.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">.NET</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">SQL Server</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">Docker</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. STACK -->
+    <section id="stack" class="no-print w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-14 xl:px-20 border-b border-zinc-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs text-emerald-400 uppercase tracking-widest mb-2" data-i18n="stack_kicker">02 / Stack Tecnológico</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50" data-i18n="stack_title">Herramientas con las que construyo</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md" data-i18n="stack_subtitle">Tecnologías reales que utilizo en desarrollo de software, bases de datos e infraestructura.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <article class="group bg-surface border border-zinc-800/80 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">03</span>
+            </div>
+            <h3 class="text-base font-semibold text-zinc-50 mb-4" data-i18n="stack_cat_lang">Lenguajes</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">TypeScript</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">C#</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Python</span>
+          </div>
+        </article>
+
+        <article class="group bg-surface border border-zinc-800/80 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between md:col-span-1 xl:col-span-2">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" /></svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">07</span>
+            </div>
+            <h3 class="text-base font-semibold text-zinc-50 mb-4" data-i18n="stack_cat_fw">Frameworks y Librerías</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">.NET</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Angular</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">React</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Vite</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Node.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Django</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Tailwind</span>
+          </div>
+        </article>
+
+        <article class="group bg-surface border border-zinc-800/80 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">02</span>
+            </div>
+            <h3 class="text-base font-semibold text-zinc-50 mb-4" data-i18n="stack_cat_db">Bases de Datos</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">PostgreSQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">SQL Server</span>
+          </div>
+        </article>
+
+        <article class="group bg-surface border border-zinc-800/80 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-200 md:col-span-2 xl:col-span-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-zinc-50" data-i18n="stack_cat_infra">Infraestructura y Herramientas</h3>
+              <p class="text-xs text-zinc-500 font-mono mt-0.5" data-i18n="stack_cat_infra_sub">Cloud, contenedores, sistemas y control de versiones</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Google Cloud</span>
+            <span class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Docker</span>
+            <span class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Linux</span>
+            <span class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors" data-i18n="tech_networks">Redes</span>
+            <span class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-200 group-hover:border-zinc-700 transition-colors">Git</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PERFIL -->
+    <section id="perfil" class="no-print w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-14 xl:px-20 border-b border-zinc-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs text-emerald-400 uppercase tracking-widest mb-2" data-i18n="profile_kicker">03 / Perfil</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50" data-i18n="profile_title">Sobre mí</h2>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-zinc-800/80 rounded-2xl p-7 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-2.5" data-i18n="profile_bio_heading">Biografía</h3>
+              <p class="text-zinc-300 leading-relaxed" data-i18n="profile_bio">
+                Soy Ingeniero en Sistemas egresado de la Universidad Adventista de Bolivia (UAB). Me enfoco en el desarrollo full stack de aplicaciones web y sistemas, con especial interés en arquitectura de software, bases de datos relacionales y despliegue.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-2.5" data-i18n="profile_education_heading">Educación</h3>
+              <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-4">
+                <p class="font-semibold text-sm text-zinc-100" data-i18n="profile_degree">Ingeniería en Sistemas</p>
+                <p class="text-xs text-zinc-400 mt-1" data-i18n="profile_university">Universidad Adventista de Bolivia (UAB)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-2.5" data-i18n="profile_interests_heading">Intereses</h3>
+              <ul class="text-sm text-zinc-300 space-y-2">
+                <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">·</span><span data-i18n="profile_interest_1">Arquitectura de software</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">·</span><span data-i18n="profile_interest_2">Bases de datos relacionales</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">·</span><span data-i18n="profile_interest_3">Automatización y sistemas</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">·</span><span data-i18n="profile_interest_4">Despliegue en la nube</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-2.5" data-i18n="profile_languages_heading">Idiomas</h3>
+              <ul class="text-sm text-zinc-300 space-y-1 font-mono">
+                <li data-i18n="profile_lang_es">Español — Nativo</li>
+                <li data-i18n="profile_lang_en">Inglés — Basico</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="no-print w-full border-t border-zinc-800/80 py-8 px-5 sm:px-8 lg:px-14 xl:px-20">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-xs text-zinc-400">© 2026 Alex Rosales</span>
+      <a href="mailto:rosalesalex587@gmail.com" class="text-xs font-mono text-zinc-500 hover:text-zinc-200 transition-colors">rosalesalex587@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
